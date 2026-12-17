@@ -1,0 +1,30 @@
+stages:
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+      - data/raw.csv
+      - src/validate_data.py
+    outs:
+      - data/validated.flag
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/raw.csv
+      - data/validated.flag
+      - src/preprocessing.py
+      - src/train.py
+    outs:
+      - models/model.joblib:
+          persist: true
+    metrics:
+      - metrics/metrics.json:
+          cache: false
+  drift:
+    cmd: python -m src.drift
+    deps:
+      - data/raw.csv
+      - src/preprocessing.py
+      - src/drift.py
+    outs:
+      - metrics/drift_report.html:
+          cache: false

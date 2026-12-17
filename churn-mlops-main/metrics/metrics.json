@@ -1,0 +1,11 @@
+{
+  "model": "logistic_regression",
+  "threshold": 0.33,
+  "cv_roc_auc_logistic_regression": 0.8416,
+  "cv_roc_auc_random_forest": 0.833,
+  "test_roc_auc": 0.8312,
+  "test_accuracy": 0.728,
+  "test_precision": 0.5647,
+  "test_recall": 0.7667,
+  "test_f1": 0.6504
+}

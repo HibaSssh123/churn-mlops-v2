@@ -1,0 +1,19 @@
+name: CI
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest
+      # Le remote DVC est local : on régénère les données (seed fixe)
+      - run: python -m src.make_dataset
+      # Étapes 1 à 6 : validation, Optuna, MLflow, quality gate, registry
+      - run: dvc repro train

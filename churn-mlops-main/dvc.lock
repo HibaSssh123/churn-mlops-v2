@@ -1,0 +1,66 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m src.validate_data
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bc0c6426b91c0a49da1f472009d73b1e
+      size: 80496
+    - path: src/validate_data.py
+      hash: md5
+      md5: ae4cf7d045bc8c9023ae03cf47af09f1
+      size: 787
+    outs:
+    - path: data/validated.flag
+      hash: md5
+      md5: c9e825f4641cd3bec0ba01a0c2d67755
+      size: 9
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bc0c6426b91c0a49da1f472009d73b1e
+      size: 80496
+    - path: data/validated.flag
+      hash: md5
+      md5: c9e825f4641cd3bec0ba01a0c2d67755
+      size: 9
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 4a9a819e554b34eb96697f8faf148f70
+      size: 2359
+    - path: src/train.py
+      hash: md5
+      md5: dfa33630a28f3304bcc43eab856e06ef
+      size: 5316
+    outs:
+    - path: metrics/metrics.json
+      hash: md5
+      md5: d29884c2de897c10b6c60c715770abd0
+      size: 264
+    - path: models/model.joblib
+      hash: md5
+      md5: f96450c074457b8d026c816c263f7019
+      size: 4093
+  drift:
+    cmd: python -m src.drift
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: bc0c6426b91c0a49da1f472009d73b1e
+      size: 80496
+    - path: src/drift.py
+      hash: md5
+      md5: 7b27bfbf53abdf84a770f68490e852df
+      size: 1695
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 4a9a819e554b34eb96697f8faf148f70
+      size: 2359
+    outs:
+    - path: metrics/drift_report.html
+      hash: md5
+      md5: 9631efe70d5d733b22f1fe1a5665f961
+      size: 3048251
